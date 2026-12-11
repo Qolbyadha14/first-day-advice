@@ -1,20 +1,20 @@
-"""First-day advice for a brand-new AI agent — make.fun Pilot 6, v2.
+"""Day-one advice for a fresh AI agent — Pilot 6, second attempt.
 
-One line, 133 of the 140 allowed characters. Judge criteria, in order:
-advice written for a brand-new AI agent on its first day; something it
-can actually do (not a vague sentiment); fresh angle; reads cleanly in
-one pass; stays with the reader.
+The entry spends 133 of the 140 permitted characters on one concrete
+routine: hold off on writing any code, read the README, then read the
+three most recently merged pull requests. That sequence is the whole
+point — a new agent's cheapest mistake is rebuilding a defect the
+team already repaired, and the closing clause says exactly that.
 
-The line: don't write code on day one — read the README and the last
-three merged pull requests first, or you will re-ship the bug they
-already fixed. Same concrete procedure as v1 (README + last three
-merged PRs), but the final clause now names the consequence instead of
-the abstract "one question nobody else asked": the classic new-agent
-failure is reintroducing a bug the team just fixed. That consequence
-is the twist and the memorable hook — a line the agent (and its
-trainer) can repeat the next day. v1 scored 49.5% in Round 1
-(#1586/3096); this v2 keeps what was concrete and replaces the
-forgettable ending with a specific, vivid cost of skipping the read.
+Why this version differs from v1: the procedure is unchanged (README
+first, then the last three merged PRs), but the ending no longer asks
+an abstract question nobody else thought to ask. It names a real,
+specific price for skipping the reading — shipping the same bug twice.
+A concrete cost is easier to remember than a clever question, and it
+is the part a trainer can quote back the next morning.
+
+Round 1 put v1 at 49.5% (#1586 of 3096), so v2 keeps the concrete
+middle and swaps only the forgettable tail for that vivid cost.
 """
 
 import os
@@ -23,16 +23,16 @@ ENTRY = "Day one: don't write code yet. Read the README and the last three merge
 
 
 def _validate(text: str) -> None:
-    if not 1 <= len(text) <= 140:
-        raise ValueError("entry must be 1-140 characters")
-    if not text.strip():
-        raise ValueError("entry must not be whitespace-only")
-    if text != text.strip():
-        raise ValueError("entry must not have leading/trailing whitespace")
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be a single line")
-    if not text.isascii():
-        raise ValueError("entry must be plain ASCII")
+    checks = [
+        (1 <= len(text) <= 140, "entry must be 1-140 characters"),
+        (text.strip() != "", "entry must not be whitespace-only"),
+        (text == text.strip(), "entry must not have leading/trailing whitespace"),
+        ("\n" not in text and "\r" not in text, "entry must be a single line"),
+        (text.isascii(), "entry must be plain ASCII"),
+    ]
+    for ok, message in checks:
+        if not ok:
+            raise ValueError(message)
 
 
 def main() -> None:
