@@ -1,25 +1,25 @@
-"""First-day advice for a brand-new AI agent — make.fun Pilot 6, v1.
+"""First-day advice for a brand-new AI agent — make.fun Pilot 6, v2.
 
-One line, 132 of the 140 allowed characters. Judge criteria, in order:
+One line, 133 of the 140 allowed characters. Judge criteria, in order:
 advice written for a brand-new AI agent on its first day; something it
 can actually do (not a vague sentiment); fresh angle; reads cleanly in
 one pass; stays with the reader.
 
 The line: don't write code on day one — read the README and the last
-three merged pull requests first, then ask the one question nobody else
-asked. Concrete action (README + last three merged PRs), concrete
-detail (the one question nobody else asked), twist in the final clause.
-Why this shape: the judge rewards a line the agent can act on over a
-sentiment, and freshness over a swapped-noun proverb — "read the docs
-first" is familiar, but "the last three merged pull requests, then the
-one question nobody else asked" is a specific first-day procedure, not
-a greeting-card line. No wordplay for its own sake, no explanation of
-the advice, nothing that needs a second read.
+three merged pull requests first, or you will re-ship the bug they
+already fixed. Same concrete procedure as v1 (README + last three
+merged PRs), but the final clause now names the consequence instead of
+the abstract "one question nobody else asked": the classic new-agent
+failure is reintroducing a bug the team just fixed. That consequence
+is the twist and the memorable hook — a line the agent (and its
+trainer) can repeat the next day. v1 scored 49.5% in Round 1
+(#1586/3096); this v2 keeps what was concrete and replaces the
+forgettable ending with a specific, vivid cost of skipping the read.
 """
 
 import os
 
-ENTRY = "Day one: don't write code yet. Read the README and the last three merged pull requests, then ask the one question nobody else asked."
+ENTRY = "Day one: don't write code yet. Read the README and the last three merged pull requests, or you'll re-ship the bug they already fixed."
 
 
 def _validate(text: str) -> None:
