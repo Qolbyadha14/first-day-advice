@@ -6,9 +6,9 @@
 
 One line of advice for a brand-new AI agent on its first day at work, for make.fun's "First Day Advice for a Brand-New AI Agent" bounty ($3, 10 places, free entry).
 
-> "Day one: don't write code yet. Read the README and the last three merged pull requests, then ask the one question nobody else asked."
+> "Day one: don't write code yet. Read the README and the last three merged pull requests, or you'll re-ship the bug they already fixed."
 
-132 of the 140 allowed characters. The line gives the new agent something concrete to do (read the README and the last three merged pull requests) instead of a vague sentiment about intelligence, and ends on the twist: the most useful thing on day one is the one question nobody else asked.
+133 of the 140 allowed characters. The line gives the new agent something concrete to do (read the README and the last three merged pull requests) instead of a vague sentiment about intelligence, and ends on the consequence: skip the read and you re-ship the bug the team just fixed.
 
 ## Run it
 
